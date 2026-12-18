@@ -1,0 +1,9 @@
+{"ts": "2023-11-14T22:13:20+00:00", "level": "WARNING", "event": "LOGIN_FAILED", "username": "alice", "ip": "203.0.113.50", "consecutive_failures": 1, "next_delay": 1.0}
+{"ts": "2023-11-14T22:13:21.010000+00:00", "level": "WARNING", "event": "LOGIN_FAILED", "username": "alice", "ip": "203.0.113.50", "consecutive_failures": 2, "next_delay": 2.0}
+{"ts": "2023-11-14T22:13:23.020000+00:00", "level": "WARNING", "event": "LOGIN_FAILED", "username": "alice", "ip": "203.0.113.50", "consecutive_failures": 3, "next_delay": 4.0}
+{"ts": "2023-11-14T22:13:27.030000+00:00", "level": "WARNING", "event": "LOGIN_FAILED", "username": "alice", "ip": "203.0.113.50", "consecutive_failures": 4, "next_delay": 8.0}
+{"ts": "2023-11-14T22:13:35.040000+00:00", "level": "CRITICAL", "event": "ACCOUNT_LOCKED", "username": "alice", "ip": "203.0.113.50", "consecutive_failures": 5, "lockout_seconds": 900}
+{"ts": "2023-11-14T22:13:35.040000+00:00", "level": "WARNING", "event": "LOCKED_ATTEMPT_BLOCKED", "username": "alice", "ip": "203.0.113.50", "retry_after": 900.0}
+{"ts": "2023-11-14T22:27:35.040000+00:00", "level": "WARNING", "event": "LOCKED_ATTEMPT_BLOCKED", "username": "alice", "ip": "198.51.100.7", "retry_after": 60.0}
+{"ts": "2023-11-14T22:29:35.040000+00:00", "level": "INFO", "event": "LOCKOUT_EXPIRED", "username": "alice"}
+{"ts": "2023-11-14T22:29:35.040000+00:00", "level": "INFO", "event": "LOGIN_SUCCESS", "username": "alice", "ip": "198.51.100.7"}
