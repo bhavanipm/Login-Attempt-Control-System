@@ -1,0 +1,27 @@
+"""Brute-force attempt against 'alice' -> lockout -> audit log. Run: python demo_bruteforce.py"""
+import os
+from login_guard import LoginGuard
+from test_login_guard import FakeClock, GOOD_PW
+
+AUDIT = "audit_log_sample.jsonl"
+if os.path.exists(AUDIT): os.remove(AUDIT)
+clock = FakeClock()
+g = LoginGuard(clock=clock, audit_path=AUDIT)
+g.register("alice", GOOD_PW)
+ATT = "203.0.113.50"
+
+print("=== Attacker guesses passwords for 'alice' ===")
+for i, guess in enumerate(["123456", "password", "qwerty", "letmein", "admin123", GOOD_PW], 1):
+    r = g.login("alice", guess, ATT)
+    print(f"t+{clock()-1_700_000_000:7.2f}s  attempt {i}: guess={guess!r:26} -> {r.status.value:20} {r.message}")
+    if r.status.value == "INVALID_CREDENTIALS":
+        clock.advance(r.retry_after + 0.01)
+
+print("\n=== 14 min later: still locked (even for the real owner) ===")
+clock.advance(14*60)
+r = g.login("alice", GOOD_PW, "198.51.100.7"); print(f"{r.status.value}: {r.message}")
+print("\n=== 2 more minutes: lockout expired ===")
+clock.advance(120)
+r = g.login("alice", GOOD_PW, "198.51.100.7"); print(f"{r.status.value}: {r.message}")
+print(f"\n=== Audit log ({AUDIT}) ===")
+print(open(AUDIT).read())
