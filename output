@@ -1,0 +1,24 @@
+=== Attacker guesses passwords for 'alice' ===
+t+   0.00s  attempt 1: guess='123456'                   -> INVALID_CREDENTIALS  Invalid username or password.
+t+   1.01s  attempt 2: guess='password'                 -> INVALID_CREDENTIALS  Invalid username or password.
+t+   3.02s  attempt 3: guess='qwerty'                   -> INVALID_CREDENTIALS  Invalid username or password.
+t+   7.03s  attempt 4: guess='letmein'                  -> INVALID_CREDENTIALS  Invalid username or password.
+t+  15.04s  attempt 5: guess='admin123'                 -> LOCKED               Account temporarily locked. Retry in 900s.
+t+  15.04s  attempt 6: guess='C0rrect-Horse-Battery!'   -> LOCKED               Account temporarily locked. Retry in 900s.
+
+=== 14 min later: still locked (even for the real owner) ===
+LOCKED: Account temporarily locked. Retry in 60s.
+
+=== 2 more minutes: lockout expired ===
+SUCCESS: Login successful.
+
+=== Audit log (audit_log_sample.jsonl) ===
+{"ts": "2023-11-14T22:13:20+00:00", "level": "WARNING", "event": "LOGIN_FAILED", "username": "alice", "ip": "203.0.113.50", "consecutive_failures": 1, "next_delay": 1.0}
+{"ts": "2023-11-14T22:13:21.010000+00:00", "level": "WARNING", "event": "LOGIN_FAILED", "username": "alice", "ip": "203.0.113.50", "consecutive_failures": 2, "next_delay": 2.0}
+{"ts": "2023-11-14T22:13:23.020000+00:00", "level": "WARNING", "event": "LOGIN_FAILED", "username": "alice", "ip": "203.0.113.50", "consecutive_failures": 3, "next_delay": 4.0}
+{"ts": "2023-11-14T22:13:27.030000+00:00", "level": "WARNING", "event": "LOGIN_FAILED", "username": "alice", "ip": "203.0.113.50", "consecutive_failures": 4, "next_delay": 8.0}
+{"ts": "2023-11-14T22:13:35.040000+00:00", "level": "CRITICAL", "event": "ACCOUNT_LOCKED", "username": "alice", "ip": "203.0.113.50", "consecutive_failures": 5, "lockout_seconds": 900}
+{"ts": "2023-11-14T22:13:35.040000+00:00", "level": "WARNING", "event": "LOCKED_ATTEMPT_BLOCKED", "username": "alice", "ip": "203.0.113.50", "retry_after": 900.0}
+{"ts": "2023-11-14T22:27:35.040000+00:00", "level": "WARNING", "event": "LOCKED_ATTEMPT_BLOCKED", "username": "alice", "ip": "198.51.100.7", "retry_after": 60.0}
+{"ts": "2023-11-14T22:29:35.040000+00:00", "level": "INFO", "event": "LOCKOUT_EXPIRED", "username": "alice"}
+{"ts": "2023-11-14T22:29:35.040000+00:00", "level": "INFO", "event": "LOGIN_SUCCESS", "username": "alice", "ip": "198.51.100.7"}
